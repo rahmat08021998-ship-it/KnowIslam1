@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KnowIslam — Understand, Not Misunderstand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f9f5ef;
+    --ink: #1a1208;
+    --teal: #1a6b5c;
+    --teal-light: #2d9278;
+    --gold: #c49a2a;
+    --gold-light: #e8c15a;
+    --cream: #f0ead8;
+    --cream-dark: #e2d9c4;
+    --muted: #7a6e5a;
+    --card: #ffffff;
+    --shadow: 0 2px 24px rgba(26,18,8,0.08);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── GEOMETRIC BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(26,107,92,0.05) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(196,154,42,0.06) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231a6b5c' fill-opacity='0.04'%3E%3Cpath d='M30 0l8.66 5v10L30 20l-8.66-5V5L30 0zm0 40l8.66 5v10L30 60l-8.66-5V45L30 40z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 68px;
+    background: rgba(249,245,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--teal);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    letter-spacing: -0.3px;
+  }
+
+  .logo-text span { color: var(--teal); }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--teal);
+    color: white;
+  }
+
+  .lang-switcher {
+    display: flex;
+    gap: 4px;
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 4px;
+  }
+
+  .lang-btn {
+    border: none;
+    background: none;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .lang-btn.active {
+    background: var(--teal);
+    color: white;
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; padding-top: 68px; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: calc(100vh - 68px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(26,107,92,0.1);
+    border: 1px solid rgba(26,107,92,0.2);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    max-width: 800px;
+    animation: fadeUp 0.6s 0.1s ease both;
+    margin-bottom: 6px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    color: var(--gold);
+    margin: 12px 0 20px;
+    animation: fadeUp 0.6s 0.15s ease both;
+    direction: rtl;
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+    margin-bottom: 36px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    background: var(--teal-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,107,92,0.25);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--teal);
+    border: 2px solid var(--teal);
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-secondary:hover {
+    background: var(--teal);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    padding: 32px 48px;
+    background: var(--teal);
+    animation: fadeUp 0.6s 0.4s ease both;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+    color: white;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--gold-light);
+  }
+
+  .stat-label {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+
+  /* ── MISCONCEPTION CARDS (HOME) ── */
+  .section {
+    position: relative;
+    z-index: 1;
+    padding: 64px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .section-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 3vw, 36px);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .see-all {
+    color: var(--teal);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .see-all:hover { text-decoration: underline; }
+
+  /* ── VIDEO CARDS ── */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .video-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .video-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(26,18,8,0.12);
+  }
+
+  .video-thumb {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: var(--teal);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-thumb-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L40 20L20 40L0 20L20 0z' fill='white' fill-opacity='1'/%3E%3C/svg%3E");
+    background-size: 40px;
+  }
+
+  .play-btn {
+    width: 56px; height: 56px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal);
+    font-size: 20px;
+    z-index: 1;
+    transition: transform 0.2s;
+  }
+
+  .video-card:hover .play-btn { transform: scale(1.1); }
+
+  .video-duration {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    z-index: 1;
+  }
+
+  .video-category-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--gold);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    z-index: 1;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .video-info {
+    padding: 18px;
+  }
+
+  .video-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(26,107,92,0.1);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  .video-lang {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--cream);
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  .video-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .video-excerpt {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── ARTICLE CARDS ── */
+  .article-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .article-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-left: 4px solid transparent;
+  }
+
+  .article-card:hover {
+    border-left-color: var(--teal);
+    transform: translateX(4px);
+    box-shadow: 0 8px 32px rgba(26,18,8,0.1);
+  }
+
+  .article-icon {
+    width: 48px; height: 48px;
+    min-width: 48px;
+    border-radius: 12px;
+    background: rgba(26,107,92,0.1);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+  }
+
+  .article-content { flex: 1; }
+
+  .article-meta {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--muted);
+  }
+
+  .tag.teal { background: rgba(26,107,92,0.1); color: var(--teal); }
+  .tag.gold { background: rgba(196,154,42,0.15); color: #9a7a1a; }
+
+  .article-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .article-excerpt {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .article-footer {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .author {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .author-avatar {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  /* ── Q&A SECTION ── */
+  .qa-container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .qa-input-box {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 32px;
+  }
+
+  .qa-input-box h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+
+  .qa-textarea {
+    width: 100%;
+    border: 2px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    resize: vertical;
+    min-height: 80px;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .qa-textarea:focus { border-color: var(--teal); }
+
+  .qa-submit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .qa-anon {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .qa-anon input { accent-color: var(--teal); }
+
+  .qa-item {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    border-left: 4px solid var(--teal);
+  }
+
+  .qa-question {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .qa-answer {
+    background: rgba(26,107,92,0.06);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .qa-answer strong {
+    color: var(--teal);
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .qa-meta {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+
+  .qa-votes {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .vote-btn {
+    border: none;
+    background: var(--cream);
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .vote-btn:hover { background: rgba(26,107,92,0.15); color: var(--teal); }
+
+  /* ── VIDEO PLAYER MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,8,4,0.85);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    background: var(--card);
+    border-radius: 20px;
+    max-width: 720px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+    animation: modalIn 0.3s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-player {
+    aspect-ratio: 16/9;
+    background: #0d1117;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    opacity: 0.8;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .modal-player::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(26,107,92,0.3) 0%, transparent 70%);
+  }
+
+  .modal-player-icon {
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+    border: 2px solid rgba(255,255,255,0.2);
+    position: relative;
+    z-index: 1;
+  }
+
+  .modal-body { padding: 24px; }
+  .modal-body h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .modal-body p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    z-index: 10;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.25); }
+
+  .modal-player-wrapper { position: relative; }
+
+  /* ── ABOUT PAGE ── */
+  .about-hero {
+    text-align: center;
+    padding: 64px 24px 48px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .about-hero h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .about-hero p {
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .about-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    padding: 0 48px 64px;
+  }
+
+  .about-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+
+  .about-card-icon {
+    font-size: 36px;
+    margin-bottom: 14px;
+  }
+
+  .about-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .about-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── SURVEY DATA ── */
+  .survey-section {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    margin: 0 48px 48px;
+  }
+
+  .survey-section h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  .survey-section p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .chart-row {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .mini-chart { flex: 1; min-width: 200px; }
+
+  .mini-chart-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .bar-label { font-size: 13px; width: 110px; color: var(--ink); }
+
+  .bar-track {
+    flex: 1;
+    height: 10px;
+    background: var(--cream);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 5px;
+    transition: width 1s ease;
+  }
+
+  .bar-fill.gold { background: var(--gold); }
+  .bar-count { font-size: 12px; color: var(--muted); width: 20px; text-align: right; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--ink);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 300;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer strong { color: white; }
+  footer a { color: var(--gold-light); text-decoration: none; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .section { padding: 48px 20px; }
+    .stats-strip { gap: 24px; padding: 24px 20px; }
+    .survey-section { margin: 0 20px 48px; }
+    .about-cards { padding: 0 20px 48px; }
+  }
+
+  /* ── SEARCH BAR ── */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: var(--card);
+    border: 2px solid var(--cream-dark);
+    border-radius: 30px;
+    padding: 10px 20px;
+    gap: 10px;
+    max-width: 480px;
+    margin: 32px auto 0;
+    transition: border-color 0.2s;
+    animation: fadeUp 0.6s 0.35s ease both;
+  }
+
+  .search-bar:focus-within { border-color: var(--teal); }
+
+  .search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    background: none;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .search-bar input::placeholder { color: var(--muted); }
+  .search-bar span { color: var(--muted); font-size: 18px; }
+
+  /* ── NAV MOBILE BOTTOM ── */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(249,245,239,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--cream-dark);
+    padding: 10px 0;
+    z-index: 100;
+    justify-content: space-around;
+  }
+
+  @media (max-width: 768px) {
+    .mobile-nav { display: flex; }
+    .page { padding-bottom: 70px; }
+  }
+
+  .mobile-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    border: none;
+    background: none;
+    font-size: 11px;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 4px 12px;
+    transition: color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .mobile-nav-btn.active { color: var(--teal); }
+  .mobile-nav-btn span:first-child { font-size: 20px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="logo-icon">ك</div>
+    <div class="logo-text">Know<span>Islam</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('videos')" id="nav-videos">Videos</a></li>
+    <li><a onclick="showPage('articles')" id="nav-articles">Articles</a></li>
+    <li><a onclick="showPage('qa')" id="nav-qa">Q&amp;A</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+  </ul>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('EN',this)">EN</button>
+    <button class="lang-btn" onclick="setLang('ID',this)">ID</button>
+    <button class="lang-btn" onclick="setLang('AR',this)">AR</button>
+  </div>
+</nav>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge">🌙 Trusted Islamic Knowledge Platform</div>
+    <h1>Understand Islam,<br><em>Beyond the Headlines</em></h1>
+    <div class="hero-arabic">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</div>
+    <p>Short videos and scholar-reviewed articles addressing the most common misconceptions about Islam — in multiple languages, for everyone.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="showPage('videos')">▶ Watch Videos</button>
+      <button class="btn-secondary" onclick="showPage('articles')">📖 Read Articles</button>
+    </div>
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" placeholder="Search misconceptions, topics, keywords…" id="search-input" oninput="handleSearch()">
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat"><div class="stat-num">120+</div><div class="stat-label">Videos Available</div></div>
+    <div class="stat"><div class="stat-num">84</div><div class="stat-label">Articles Published</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Languages</div></div>
+    <div class="stat"><div class="stat-num">12K+</div><div class="stat-label">Questions Answered</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Featured Videos</div>
+        <div class="section-title">Top Misconceptions,<br>Simply Explained</div>
+      </div>
+      <a class="see-all" onclick="showPage('videos')">See all →</a>
+    </div>
+    <div class="video-grid" id="home-video-grid"></div>
+  </div>
+
+  <div class="section" style="padding-top:0">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Latest Articles</div>
+        <div class="section-title">Read, Reflect, Share</div>
+      </div>
+      <a class="see-all" onclick="showPage('articles')">See all →</a>
+    </div>
+    <div class="article-list" id="home-article-list"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ VIDEOS PAGE ═══════════════ -->
+<div class="page" id="page-videos">
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">All Videos</div>
+        <div class="section-title">Watch &amp; Learn</div>
+      </div>
+    </div>
+    <div class="video-grid" id="all-video-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ ARTICLES PAGE ═══════════════ -->
+<div class="page" id="page-articles">
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Articles</div>
+        <div class="section-title">Deep Dives, Verified Sources</div>
+      </div>
+    </div>
+    <div class="article-list" id="all-article-list"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ Q&A PAGE ═══════════════ -->
+<div class="page" id="page-qa">
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Community Q&amp;A</div>
+        <div class="section-title">Ask Anything About Islam</div>
+      </div>
+    </div>
+    <div class="qa-container">
+      <div class="qa-input-box">
+        <h3>Have a question? Ask here 👇</h3>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:12px">Questions are reviewed and answered by verified Islamic scholars.</p>
+        <textarea class="qa-textarea" id="qa-input" placeholder="e.g. Why do Muslims pray 5 times a day?"></textarea>
+        <div class="qa-submit-row">
+          <label class="qa-anon"><input type="checkbox" id="anon-check"> Post anonymously</label>
+          <button class="btn-primary" onclick="submitQuestion()" style="padding:10px 22px;font-size:14px">Submit Question</button>
+        </div>
+      </div>
+      <div id="qa-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT PAGE ═══════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="section-eyebrow" style="text-align:center;margin-bottom:12px">Our Mission</div>
+    <h2>Bridging Knowledge Gaps with Compassion</h2>
+    <p>KnowIslam was built to counter misinformation with clarity. We bring together Islamic scholars, educators, and designers to create content that's accurate, accessible, and respectful of all backgrounds.</p>
+  </div>
+  <div class="about-cards">
+    <div class="about-card">
+      <div class="about-card-icon">📚</div>
+      <h4>Scholar-Reviewed</h4>
+      <p>Every piece of content is reviewed by qualified Islamic scholars before publishing.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🌍</div>
+      <h4>Multilingual</h4>
+      <p>Available in English, Indonesian, and Arabic to reach the widest possible audience.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🤝</div>
+      <h4>For Everyone</h4>
+      <p>Whether you're Muslim, non-Muslim, or simply curious — everyone is welcome here.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🔒</div>
+      <h4>No Misinformation</h4>
+      <p>We cite primary sources — Quran, Hadith, and recognized scholarly works — for all claims.</p>
+    </div>
+  </div>
+
+  <!-- SURVEY INSIGHTS -->
+  <div class="survey-section">
+    <h3>📊 Why We Built This — Survey Insights</h3>
+    <p>Based on real user research (April 2026, n=7), here's what people told us:</p>
+    <div class="chart-row">
+      <div class="mini-chart">
+        <div class="mini-chart-title">Encountered Misconceptions?</div>
+        <div class="bar-row"><div class="bar-label">Yes, frequently</div><div class="bar-track"><div class="bar-fill" style="width:71%"></div></div><div class="bar-count">5</div></div>
+        <div class="bar-row"><div class="bar-label">Yes, sometimes</div><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><div class="bar-count">1</div></div>
+        <div class="bar-row"><div class="bar-label">Rarely</div><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><div class="bar-count">1</div></div>
+      </div>
+      <div class="mini-chart">
+        <div class="mini-chart-title">Would Use This App?</div>
+        <div class="bar-row"><div class="bar-label">Definitely yes</div><div class="bar-track"><div class="bar-fill gold" style="width:57%"></div></div><div class="bar-count">4</div></div>
+        <div class="bar-row"><div class="bar-label">Probably yes</div><div class="bar-track"><div class="bar-fill gold" style="width:43%"></div></div><div class="bar-count">3</div></div>
+        <div class="bar-row"><div class="bar-label">Probably not</div><div class="bar-track"><div class="bar-fill gold" style="width:14%"></div></div><div class="bar-count">1</div></div>
+      </div>
+      <div class="mini-chart">
+        <div class="mini-chart-title">Preferred Content Type</div>
+        <div class="bar-row"><div class="bar-label">Short Videos</div><div class="bar-track"><div class="bar-fill" style="width:57%"></div></div><div class="bar-count">4</div></div>
+        <div class="bar-row"><div class="bar-label">Articles</div><div class="bar-track"><div class="bar-fill" style="width:28%"></div></div><div class="bar-count">2</div></div>
+        <div class="bar-row"><div class="bar-label">Infographics</div><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><div class="bar-count">1</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ VIDEO MODAL ═══════════════ -->
+<div class="modal-overlay" id="video-modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-player-wrapper">
+      <button class="modal-close" onclick="document.getElementById('video-modal').classList.remove('open')">✕</button>
+      <div class="modal-player">
+        <div class="modal-player-icon">▶</div>
+        <p id="modal-video-hint">Video playback — connect YouTube API for live videos</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <h3 id="modal-title">Video Title</h3>
+      <p id="modal-desc">Description here.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="modal-tags"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav">
+  <button class="mobile-nav-btn active" id="mnav-home" onclick="showPage('home')"><span>🏠</span><span>Home</span></button>
+  <button class="mobile-nav-btn" id="mnav-videos" onclick="showPage('videos')"><span>▶</span><span>Videos</span></button>
+  <button class="mobile-nav-btn" id="mnav-articles" onclick="showPage('articles')"><span>📖</span><span>Articles</span></button>
+  <button class="mobile-nav-btn" id="mnav-qa" onclick="showPage('qa')"><span>💬</span><span>Q&A</span></button>
+  <button class="mobile-nav-btn" id="mnav-about" onclick="showPage('about')"><span>ℹ</span><span>About</span></button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>KnowIslam</strong> — Understand, Not Misunderstand<br>
+  Content reviewed by verified Islamic scholars · Available in EN · ID · AR<br>
+  <small>MVP Demo · Built with ❤️ · <a href="#">Contact</a> · <a href="#">Contribute</a></small>
+</footer>
+
+<script>
+// ── DATA ──
+const VIDEOS = [
+  {
+    id: 1,
+    title: "Does Islam Promote Violence?",
+    titleID: "Apakah Islam Menganjurkan Kekerasan?",
+    titleAR: "هل يروّج الإسلام للعنف؟",
+    excerpt: "A clear, evidence-based response to one of the most common misconceptions — drawing from Quranic verses and prophetic teachings on peace.",
+    excerptID: "Jawaban berbasis bukti untuk salah satu kesalahpahaman paling umum.",
+    duration: "2:47",
+    category: "Misconceptions",
+    lang: "EN · ID · AR",
+    verified: true,
+    tags: ["Peace", "Quran", "Common Myths"],
+    desc: "This video walks through the Quranic concept of peace (salaam), explains the context of verses often misquoted, and highlights the Prophet's ﷺ example of compassion."
+  },
+  {
+    id: 2,
+    title: "Hijab: Choice or Compulsion?",
+    titleID: "Hijab: Pilihan atau Paksaan?",
+    titleAR: "الحجاب: اختيار أم إجبار؟",
+    excerpt: "Muslim women share their perspectives, supported by scholarly explanation of the Quranic basis and the role of personal agency in Islamic dress.",
+    excerptID: "Muslimah berbagi perspektif mereka, didukung penjelasan ulama.",
+    duration: "3:12",
+    category: "Women in Islam",
+    lang: "EN · ID",
+    verified: true,
+    tags: ["Women", "Hijab", "Freedom"],
+    desc: "Explores the theological basis of hijab, real stories from Muslim women worldwide, and the distinction between cultural practices and religious obligation."
+  },
+  {
+    id: 3,
+    title: "Islam & Polygamy — The Real Story",
+    titleID: "Islam & Poligami — Kisah Sebenarnya",
+    titleAR: "الإسلام والتعدد — الحقيقة الكاملة",
+    excerpt: "What does the Quran actually say about multiple marriages? Conditions, context, historical reasons — explained simply without being preachy.",
+    excerptID: "Apa yang benar-benar dikatakan Al-Qur'an tentang pernikahan ganda?",
+    duration: "2:58",
+    category: "Family",
+    lang: "EN · AR",
+    verified: true,
+    tags: ["Marriage", "Quran", "Family Law"],
+    desc: "A balanced look at verse 4:3, the strict conditions attached to polygamy in Islamic law, and historical context — distinguishing between religious permission and cultural abuse."
+  },
+  {
+    id: 4,
+    title: "Why Is Pork Forbidden in Islam?",
+    titleID: "Mengapa Babi Diharamkan dalam Islam?",
+    titleAR: "لماذا يُحرَّم الخنزير في الإسلام؟",
+    excerpt: "From the Quranic command to modern food science — a simple explanation of why pork (and gelatin, certain additives) are avoided by Muslims.",
+    excerptID: "Dari perintah Al-Qur'an hingga ilmu gizi modern — penjelasan sederhana.",
+    duration: "2:22",
+    category: "Halal & Haram",
+    lang: "EN · ID · AR",
+    verified: true,
+    tags: ["Food", "Halal", "Quran"],
+    desc: "Covers the direct Quranic prohibition, modern scientific perspectives, and practical guidance on hidden pork derivatives in everyday foods."
+  },
+  {
+    id: 5,
+    title: "Islam & Women's Education",
+    titleID: "Islam & Pendidikan Perempuan",
+    titleAR: "الإسلام وتعليم المرأة",
+    excerpt: "\"Seeking knowledge is an obligation upon every Muslim\" — male and female alike. This video dismantles the myth that Islam discourages women from learning.",
+    excerptID: "\"Menuntut ilmu wajib bagi setiap Muslim.\" Video ini meluruskan mitos.",
+    duration: "2:35",
+    category: "Women in Islam",
+    lang: "EN · ID",
+    verified: true,
+    tags: ["Education", "Women", "Hadith"],
+    desc: "References from authentic Hadith, examples of prominent female scholars in Islamic history, and a look at how culture has sometimes been confused with religion."
+  },
+  {
+    id: 6,
+    title: "Islam vs Judaism: Religion or Politics?",
+    titleID: "Islam vs Yudaisme: Agama atau Politik?",
+    titleAR: "الإسلام واليهودية: دين أم سياسة؟",
+    excerpt: "Separating religious teachings from political conflict — what does Islam actually teach about Jewish people and the People of the Book?",
+    excerptID: "Memisahkan ajaran agama dari konflik politik.",
+    duration: "3:05",
+    category: "Interfaith",
+    lang: "EN",
+    verified: true,
+    tags: ["Interfaith", "Quran", "Peace"],
+    desc: "Examines the Quranic concept of Ahl al-Kitab (People of the Book), historical Muslim-Jewish coexistence, and how contemporary political conflicts are often wrongly framed as religious ones."
+  }
+];
+
+const ARTICLES = [
+  {
+    icon: "🕊️",
+    title: "The Quranic Vision of Peace: A Deep Dive",
+    titleID: "Visi Damai Al-Qur'an: Kajian Mendalam",
+    excerpt: "Islam's core texts center peace as a foundational value. We trace the word 'salaam' through 42 Quranic verses and explain what they mean in context.",
+    excerptID: "Teks inti Islam menempatkan kedamaian sebagai nilai fundamental.",
+    tags: ["Peace", "Quran", "Scholar Reviewed"],
+    author: "Dr. Ahmad Yusuf",
+    initials: "AY",
+    readTime: "6 min read",
+    category: "Theology"
+  },
+  {
+    icon: "👩‍🎓",
+    title: "25 Female Scholars Who Shaped Islamic Thought",
+    titleID: "25 Ulama Perempuan yang Membentuk Pemikiran Islam",
+    excerpt: "From Aisha bint Abi Bakr to contemporary scholars — a celebration of women's intellectual contributions throughout Islamic history.",
+    excerptID: "Dari Aisyah binti Abi Bakr hingga ulama kontemporer.",
+    tags: ["Women", "History", "Education"],
+    author: "Ustadzah Rania Khalid",
+    initials: "RK",
+    readTime: "8 min read",
+    category: "History"
+  },
+  {
+    icon: "🍖",
+    title: "Halal Food 101: What It Means and Why",
+    titleID: "Halal Untuk Pemula: Arti dan Alasannya",
+    excerpt: "A practical guide to halal food concepts — from the Quranic basis to how to read ingredient labels for hidden pork derivatives.",
+    excerptID: "Panduan praktis konsep halal — dari dasar Al-Qur'an hingga cara baca label.",
+    tags: ["Food", "Practical", "Beginner"],
+    author: "Sheikh Hassan Al-Makki",
+    initials: "HA",
+    readTime: "5 min read",
+    category: "Practical Islam"
+  },
+  {
+    icon: "💍",
+    title: "Polygamy in Islam: Separating Law from Culture",
+    titleID: "Poligami dalam Islam: Memisahkan Hukum dari Budaya",
+    excerpt: "A scholarly look at the strict Quranic conditions for polygamy, why most scholars consider it the exception rather than the rule, and how culture distorts the picture.",
+    excerptID: "Kajian ilmiah syarat-syarat ketat poligami dalam Al-Qur'an.",
+    tags: ["Marriage", "Fiqh", "Culture"],
+    author: "Dr. Fatima Al-Rashidi",
+    initials: "FR",
+    readTime: "9 min read",
+    category: "Fiqh"
+  },
+  {
+    icon: "✡️",
+    title: "When Muslims and Jews Lived as Neighbors",
+    titleID: "Ketika Muslim dan Yahudi Hidup Berdampingan",
+    excerpt: "Historical examples of Jewish-Muslim coexistence in Andalusia, Baghdad, and the Ottoman Empire — a counter-narrative to today's headlines.",
+    excerptID: "Contoh sejarah koeksistensi Muslim-Yahudi di Andalusia, Baghdad, dan Kekaisaran Ottoman.",
+    tags: ["History", "Interfaith", "Coexistence"],
+    author: "Prof. Ibrahim Siddiq",
+    initials: "IS",
+    readTime: "7 min read",
+    category: "History"
+  }
+];
+
+const QA_DATA = [
+  {
+    question: "Do Muslims really hate Jewish people? I keep seeing this online.",
+    tags: ["Interfaith", "Common Myth"],
+    answer: "No — Islam distinguishes clearly between religion and politics. The Quran refers to Jewish people as 'Ahl al-Kitab' (People of the Book) and calls for peaceful relations. The Arab-Israeli conflict is a political and territorial dispute, not a religious one. Muslims and Jews have historically lived together peacefully for centuries.",
+    scholar: "Dr. Ahmad Yusuf · Islamic Studies Scholar",
+    votes: 142
+  },
+  {
+    question: "Is it true that Muslim women are forced to wear hijab?",
+    tags: ["Women", "Hijab"],
+    answer: "The Quran encourages modesty for both men and women. For many Muslim women, hijab is a deeply personal and spiritual choice. While some governments enforce dress codes — which is a political issue, not a religious requirement — the majority of hijab-wearing women worldwide do so by personal conviction.",
+    scholar: "Ustadzah Rania Khalid · Women's Islamic Studies",
+    votes: 98
+  },
+  {
+    question: "Why do Muslims pray 5 times a day? Isn't that too much?",
+    tags: ["Worship", "Beginner"],
+    answer: "The five daily prayers (Salah) are one of the Five Pillars of Islam. Each prayer takes about 5–10 minutes. They serve as regular moments of gratitude, mindfulness, and connection with God — spread throughout the day. Many Muslims find this structure grounding rather than burdensome.",
+    scholar: "Sheikh Hassan Al-Makki · Fiqh Scholar",
+    votes: 75
+  },
+  {
+    question: "I heard that Muslims can have 4 wives and women have no say — is that true?",
+    tags: ["Marriage", "Women"],
+    answer: "The Quran permits up to four wives but sets an extremely strict condition: perfect justice between them — which the same verse later suggests is nearly impossible to achieve. Most Islamic scholars view this as a highly restricted exception, not a general encouragement. Islam also grants women significant rights in marriage contracts.",
+    scholar: "Dr. Fatima Al-Rashidi · Islamic Law Expert",
+    votes: 89
+  }
+];
+
+let currentLang = 'EN';
+let userQuestions = [];
+
+// ── RENDER VIDEOS ──
+function renderVideoCard(v) {
+  let title = currentLang === 'ID' ? v.titleID : currentLang === 'AR' ? v.titleAR : v.title;
+  let excerpt = currentLang === 'ID' ? v.excerptID : v.excerpt;
+  return `
+    <div class="video-card" onclick="openVideo(${v.id})">
+      <div class="video-thumb">
+        <div class="video-thumb-pattern"></div>
+        <div class="play-btn">▶</div>
+        <div class="video-duration">${v.duration}</div>
+        <div class="video-category-badge">${v.category}</div>
+      </div>
+      <div class="video-info">
+        <div class="video-meta">
+          ${v.verified ? '<span class="verified-badge">✓ Verified</span>' : ''}
+          <span class="video-lang">${v.lang}</span>
+        </div>
+        <div class="video-title">${title}</div>
+        <div class="video-excerpt">${excerpt}</div>
+      </div>
+    </div>`;
+}
+
+function renderArticleCard(a) {
+  let title = currentLang === 'ID' ? a.titleID : a.title;
+  let excerpt = currentLang === 'ID' ? a.excerptID : a.excerpt;
+  return `
+    <div class="article-card">
+      <div class="article-icon">${a.icon}</div>
+      <div class="article-content">
+        <div class="article-meta">
+          <span class="tag teal">${a.category}</span>
+          ${a.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+        </div>
+        <div class="article-title">${title}</div>
+        <div class="article-excerpt">${excerpt}</div>
+        <div class="article-footer">
+          <div class="author">
+            <div class="author-avatar">${a.initials}</div>
+            ${a.author}
+          </div>
+          · ${a.readTime}
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderQA(qa, idx) {
+  return `
+    <div class="qa-item">
+      <div class="qa-meta">
+        ${qa.tags.map(t => `<span class="tag teal">${t}</span>`).join('')}
+      </div>
+      <div class="qa-question">Q: ${qa.question}</div>
+      <div class="qa-answer">
+        <strong>📚 Scholar Answer · ${qa.scholar}</strong>
+        ${qa.answer}
+      </div>
+      <div class="qa-votes">
+        <button class="vote-btn" onclick="vote(${idx}, 1)">👍 Helpful</button>
+        <button class="vote-btn" onclick="vote(${idx}, -1)">👎</button>
+        <span style="margin-left:8px" id="vote-${idx}">${qa.votes} found this helpful</span>
+      </div>
+    </div>`;
+}
+
+function initAll() {
+  // Home videos (first 3)
+  document.getElementById('home-video-grid').innerHTML = VIDEOS.slice(0, 3).map(renderVideoCard).join('');
+  // All videos
+  document.getElementById('all-video-grid').innerHTML = VIDEOS.map(renderVideoCard).join('');
+  // Home articles (first 3)
+  document.getElementById('home-article-list').innerHTML = ARTICLES.slice(0, 3).map(renderArticleCard).join('');
+  // All articles
+  document.getElementById('all-article-list').innerHTML = ARTICLES.map(renderArticleCard).join('');
+  // Q&A
+  const all = [...QA_DATA, ...userQuestions];
+  document.getElementById('qa-list').innerHTML = all.map((q, i) => renderQA(q, i)).join('');
+}
+
+// ── PAGE NAV ──
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const el = document.getElementById('nav-' + name);
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.mobile-nav-btn').forEach(b => b.classList.remove('active'));
+  const mel = document.getElementById('mnav-' + name);
+  if (mel) mel.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  initAll();
+}
+
+// ── LANG SWITCH ──
+function setLang(lang, btn) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  initAll();
+  showToast('Language: ' + lang);
+}
+
+// ── VIDEO MODAL ──
+function openVideo(id) {
+  const v = VIDEOS.find(x => x.id === id);
+  if (!v) return;
+  let title = currentLang === 'ID' ? v.titleID : currentLang === 'AR' ? v.titleAR : v.title;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = v.desc;
+  document.getElementById('modal-tags').innerHTML = v.tags.map(t => `<span class="tag teal">${t}</span>`).join('');
+  document.getElementById('video-modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target.id === 'video-modal') document.getElementById('video-modal').classList.remove('open');
+}
+
+// ── Q&A SUBMIT ──
+function submitQuestion() {
+  const val = document.getElementById('qa-input').value.trim();
+  if (!val) { showToast('Please type a question first.'); return; }
+  const anon = document.getElementById('anon-check').checked;
+  userQuestions.unshift({
+    question: val,
+    tags: ['Community Question'],
+    answer: '⏳ This question is under review by our scholars. Check back soon!',
+    scholar: anon ? 'Anonymous User' : 'Community Member',
+    votes: 0
+  });
+  document.getElementById('qa-input').value = '';
+  initAll();
+  showToast('✅ Your question has been submitted!');
+}
+
+function vote(idx, delta) {
+  const el = document.getElementById('vote-' + idx);
+  if (!el) return;
+  const current = parseInt(el.textContent) || 0;
+  el.textContent = (current + delta) + ' found this helpful';
+  showToast(delta > 0 ? '👍 Thanks for your feedback!' : 'Feedback noted.');
+}
+
+// ── SEARCH ──
+function handleSearch() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  if (!q) return;
+  showToast('Searching for: ' + q);
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── INIT ──
+initAll();
+</script>
+</body>
+</html>
